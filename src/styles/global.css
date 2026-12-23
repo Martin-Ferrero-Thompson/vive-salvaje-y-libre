@@ -510,8 +510,9 @@ footer h2 {
     margin: auto;
   }
   .sprig {
-    width: 105px;
+    width: 72px;
     right: -7%;
+    padding: 12px;
   }
   .button,
   .more,
