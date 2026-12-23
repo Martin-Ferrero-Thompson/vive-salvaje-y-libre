@@ -1,0 +1,24 @@
+<label class="theme-picker" hidden>
+  Tema
+  <select>
+    <option value="system" aria-label="Sistema">Sistema ◐</option>
+    <option value="light" aria-label="Claro">Claro ☀︎</option>
+    <option value="dark" aria-label="Oscuro">Oscuro ☾</option>
+  </select>
+</label>
+
+<style>
+  .theme-picker:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+  select {
+    cursor: pointer;
+    background: var(--color-paper);
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    padding: 8px;
+  }
+</style>

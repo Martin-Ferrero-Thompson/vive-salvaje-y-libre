@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import Arrow from '../components/Arrow.astro'
+import ThemePicker from '../components/ThemePicker.astro'
 import { getImage } from 'astro:assets'
 import landscape from '../assets/sierra.png'
 import type { Post } from '../lib/blog'
@@ -67,6 +68,53 @@ const current = (path: string) =>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      {
+        const key = 'vsl-theme'
+        const root = document.documentElement
+        const apply = (value) => {
+          root.dataset.theme = value === 'light' || value === 'dark' ? value : 'system'
+        }
+        const read = () => {
+          try {
+            return localStorage.getItem(key)
+          } catch {
+            return root.dataset.theme
+          }
+        }
+
+        apply(read())
+        document.addEventListener('DOMContentLoaded', () => {
+          const pickers = document.querySelectorAll('.theme-picker select')
+          const update = (value) => {
+            apply(value)
+            for (const picker of pickers) picker.value = root.dataset.theme
+          }
+
+          update(root.dataset.theme)
+          for (const picker of pickers) {
+            picker.parentElement.hidden = false
+            picker.addEventListener('change', () => {
+              update(picker.value)
+              try {
+                localStorage.setItem(key, picker.value)
+              } catch {
+                // The choice still applies on this page when storage is unavailable.
+              }
+            })
+          }
+
+          window.addEventListener('storage', (event) => {
+            if (event.storageArea === localStorage && (event.key === key || event.key === null)) {
+              update(read())
+            }
+          })
+          window.addEventListener('pageshow', (event) => {
+            if (event.persisted) update(read())
+          })
+        })
+      }
+    </script>
     <title>{post?.data.seoTitle||title+' · Vive Salvaje y Libre'}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
@@ -121,9 +169,12 @@ const current = (path: string) =>
             </a>
           ))}
         </nav>
-        <a href={sitePath('/contacto/')} class="button contact">
-          Hablemos <Arrow angle={-45} />
-        </a>
+        <div class="header-actions">
+          <div class="desktop-theme"><ThemePicker /></div>
+          <a href={sitePath('/contacto/')} class="button contact">
+            Hablemos <Arrow angle={-45} />
+          </a>
+        </div>
         <details class="mobile">
           <summary aria-label="Menú de navegación">
             <span></span>
@@ -133,6 +184,7 @@ const current = (path: string) =>
             {[...nav, ['/contacto/', 'Contacto']].map(([url, name]) => (
               <a href={sitePath(url)}>{name}</a>
             ))}
+            <ThemePicker />
           </nav>
         </details>
       </div>
