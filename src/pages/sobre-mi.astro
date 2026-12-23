@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import portrait from '../assets/edurne.webp'
+import portrait from '../assets/edurne-profile.jpg'
 import { Image } from 'astro:assets'
 import { sitePath } from '../lib/site'
 ---
@@ -11,7 +11,12 @@ import { sitePath } from '../lib/site'
 >
   <section class="wrap section bio">
     <div class="portrait">
-      <Image src={portrait} width={650} priority alt="Edurne Ferrero en el bosque" />
+      <Image
+        src={portrait}
+        width={650}
+        priority
+        alt="Edurne Ferrero sonríe frente a un fondo de hojas verdes"
+      />
     </div>
     <div>
       <div class="eyebrow">Sobre mí</div>

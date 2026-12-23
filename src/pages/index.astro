@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'
 import { Image } from 'astro:assets'
 import sierra from '../assets/sierra.png'
-import portrait from '../assets/edurne.webp'
+import portrait from '../assets/edurne-profile.jpg'
 import Arrow from '../components/Arrow.astro'
 import Cards from '../components/Cards.astro'
 import Services from '../components/Services.astro'
@@ -59,7 +59,7 @@ const posts = (await published()).slice(0, 3)
   </section>
   <section class="wrap section bio" id="edurne">
     <div class="portrait">
-      <Image src={portrait} width={620} alt="Edurne Ferrero en el bosque" />
+      <Image src={portrait} width={620} alt="Edurne Ferrero sonríe frente a un fondo de hojas verdes" />
       <img class="sprig" src={sitePath('/ramita.svg')} width="145" height="155" alt="" />
     </div>
     <div>
