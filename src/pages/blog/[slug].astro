@@ -1,0 +1,14 @@
+---
+import BlogArticle from '../../components/BlogArticle.astro'
+import { published, relatedPosts } from '../../lib/blog'
+export async function getStaticPaths() {
+  const posts = await published()
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: relatedPosts(post, posts) },
+  }))
+}
+const { post, related } = Astro.props
+---
+
+<BlogArticle post={post} related={related} />

@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro'
+import Arrow from '../components/Arrow.astro'
+---
+
+<Base
+  title="Contacto y citas con Edurne Ferrero"
+  description="Consulta disponibilidad y precios para una sesión de coaching estratégico o terapia de pareja con Edurne Ferrero."
+>
+  <section class="wrap section grid md:grid-cols-2 gap-10 lg:gap-24">
+    <div>
+      <div class="eyebrow">Contacto</div>
+      <h1>Hablemos</h1>
+      <p class="intro">¿Quieres reservar una sesión o tienes alguna pregunta?</p>
+      <p>
+        Escríbeme para consultar precios y horarios. La cita quedará reservada cuando te la confirme.
+      </p>
+      <div class="grid justify-items-start my-8 gap-3">
+        <a class="more" href="mailto:vivesalvajeylibre@gmail.com">
+          vivesalvajeylibre@gmail.com
+        </a>
+        <a class="more" href="tel:+34689632692">
+          +34 689 63 26 92
+        </a>
+        <a
+          class="button mt-3"
+          href="https://wa.me/34689632692?text=Hola%2C%20Edurne.%20Quisiera%20consultar%20disponibilidad."
+          rel="noreferrer"
+        >
+          Abrir WhatsApp <Arrow angle={-45} />
+        </a>
+      </div>
+    </div>
+    <form class="rounded-2xl bg-sand p-7 lg:p-12 hidden" id="consulta">
+      <h2 class="text-4xl">Prepara tu correo</h2>
+      <label>
+        Nombre
+        <input name="nombre" required maxlength="70" autocomplete="given-name" />
+      </label>
+      <label>
+        Me interesa
+        <select name="sesion">
+          <option value="consulta">Consulta general</option>
+          <option value="coaching">Coaching estratégico</option>
+          <option value="terapia-de-pareja">Terapia de pareja</option>
+        </select>
+      </label>
+      <label>
+        Disponibilidad o pregunta<textarea name="mensaje" rows="4" maxlength="600" required></textarea>
+      </label>
+      <p class="text-sm">
+        Evita incluir datos de salud o detalles íntimos. Edurne Ferrero usará tu correo para responder a
+        tu consulta. Lee la{' '}
+        <a class="underline" href="/privacidad/">
+          política de privacidad
+        </a>
+        .
+      </p>
+      <button type="submit" class="button mt-6 cursor-pointer">
+        Abrir mi correo <Arrow />
+      </button>
+      <p class="text-sm mt-4" role="status">
+        Revisa y envía el mensaje desde tu aplicación de correo.
+      </p>
+    </form>
+  </section>
+</Base>
+<style>
+  label {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: 550;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    display: block;
+    background: var(--color-paper);
+    border: 1px solid #7e8874;
+    border-radius: 8px;
+    margin-top: 6px;
+    padding: 10px;
+    font-weight: 400;
+  }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#consulta')!
+  const session = form.querySelector('select')!
+  const type = new URLSearchParams(location.search).get('sesion')
+  if (type && ['coaching', 'terapia-de-pareja'].includes(type)) session.value = type
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = new FormData(form)
+    const subject = session.selectedOptions[0].text
+    const body = 'Hola, Edurne. Soy ' + data.get('nombre') + '.\n\n' + data.get('mensaje')
+    location.href =
+      'mailto:vivesalvajeylibre@gmail.com?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' +
+      encodeURIComponent(body)
+    form.querySelector('[role=status]')!.textContent =
+      'Si no se ha abierto tu aplicación, copia tu mensaje y envíalo a vivesalvajeylibre@gmail.com.'
+  })
+  form.classList.remove('hidden')
+</script>

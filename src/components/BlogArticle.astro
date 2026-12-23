@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro'
+import { Image } from 'astro:assets'
+import { render } from 'astro:content'
+import Cards from './Cards.astro'
+import { minutes, dateLabel, categoryPath, tagPath, label, type Post } from '../lib/blog'
+
+interface Props {
+  post: Post
+  related: Post[]
+  preview?: boolean
+}
+
+const { post, related, preview } = Astro.props
+const { Content } = await render(post)
+const d = post.data
+---
+
+<Base title={d.title} description={d.description} post={post} noindex={preview}>
+  <article class="wrap section">
+    <div class="measure">
+      <a href={categoryPath(d.category)} class="eyebrow">
+        {d.category}
+      </a>
+      <h1>{label(d.title)}</h1>
+      {d.subtitle && <p class="intro">{d.subtitle}</p>}
+      <p class="text-moss">
+        {d.author} · <time datetime={d.pubDate.toISOString()}>{dateLabel(d.pubDate)}</time> ·{' '}
+        {minutes(post)} min de lectura
+      </p>
+    </div>
+    <Image
+      class="cover"
+      src={d.heroImage}
+      alt={d.heroAlt}
+      format="webp"
+      width={Math.min(1100, d.heroImage.width)}
+      priority
+    />
+    <div class="measure">
+      <div class="prose" data-body>
+        <Content />
+      </div>
+      <div class="flex flex-wrap gap-4 mt-10 text-moss">
+        {d.tags.map((t) => (
+          <a href={tagPath(t)}>#{t}</a>
+        ))}
+      </div>
+      <a class="button mt-12" href="/contacto/">
+        Habla conmigo
+      </a>
+    </div>
+  </article>
+  <section class="wrap section border-t border-forest/20">
+    <h2>Sigue leyendo</h2>
+    <Cards posts={related} />
+  </section>
+</Base>

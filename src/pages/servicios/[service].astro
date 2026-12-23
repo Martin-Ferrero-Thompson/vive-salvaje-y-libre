@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+export async function getStaticPaths() {
+  return (await getCollection('services')).map((item) => ({
+    params: { service: item.id },
+    props: { item },
+  }))
+}
+const { item } = Astro.props
+const { Content } = await render(item)
+---
+
+<Base title={item.data.title} description={item.data.description}>
+  <section class="wrap measure section">
+    <a class="eyebrow" href="/servicios/">
+      Servicios
+    </a>
+    <h1>{item.data.title}</h1>
+    <p class="intro">{item.data.intro}</p>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="button" href={'/contacto/?sesion=' + item.id}>
+      {item.data.cta} →
+    </a>
+  </section>
+</Base>

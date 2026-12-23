@@ -1,0 +1,53 @@
+/ [
+  'Performance 96',
+  'Accessibility 100',
+  'Best Practices 100',
+  'SEO 100'
+] [
+  'largest-contentful-paint',
+  'bf-cache',
+  'cache-insight',
+  'document-latency-insight',
+  'image-delivery-insight',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/blog/ [
+  'Performance 100',
+  'Accessibility 100',
+  'Best Practices 100',
+  'SEO 100'
+] [
+  'bf-cache',
+  'cache-insight',
+  'document-latency-insight',
+  'image-delivery-insight',
+  'lcp-discovery-insight',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/blog/efectos-secundarios/ [
+  'Performance 99',
+  'Accessibility 100',
+  'Best Practices 100',
+  'SEO 100'
+] [
+  'bf-cache',
+  'cache-insight',
+  'document-latency-insight',
+  'image-delivery-insight',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]
+/contacto/ [
+  'Performance 100',
+  'Accessibility 100',
+  'Best Practices 100',
+  'SEO 100'
+] [
+  'bf-cache',
+  'cache-insight',
+  'document-latency-insight',
+  'network-dependency-tree-insight',
+  'render-blocking-insight'
+]

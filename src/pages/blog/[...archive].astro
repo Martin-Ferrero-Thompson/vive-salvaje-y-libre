@@ -1,0 +1,80 @@
+---
+import type { GetStaticPaths } from 'astro'
+import Base from '../../layouts/Base.astro'
+import Cards from '../../components/Cards.astro'
+import { published, categoryPath, tagPath, label, type Post } from '../../lib/blog'
+export const getStaticPaths = (async () => {
+  const posts = await published()
+  const categories = [...new Set(posts.map((p) => p.data.category))].sort((a, b) =>
+    a.localeCompare(b, 'es'),
+  )
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))]
+  const groups = new Map<string, { name: string; items: Post[] }>()
+  groups.set('/blog/', { name: 'El blog', items: posts })
+  for (const name of categories)
+    groups.set(categoryPath(name), {
+      name: label(name),
+      items: posts.filter((p) => categoryPath(p.data.category) === categoryPath(name)),
+    })
+  for (const name of tags)
+    groups.set(tagPath(name), {
+      name: '#' + name,
+      items: posts.filter((p) => p.data.tags.some((t) => tagPath(t) === tagPath(name))),
+    })
+  return [...groups].flatMap(([base, { name, items }]) => {
+    const pages = Math.ceil(items.length / 9)
+    return Array.from({ length: pages }, (_, i) => ({
+      params: {
+        archive: (base.slice(6) + (i ? 'pagina/' + (i + 1) + '/' : '')).slice(0, -1) || undefined,
+      },
+      props: { name, base, categories, page: i + 1, pages, posts: items.slice(i * 9, i * 9 + 9) },
+    }))
+  })
+}) satisfies GetStaticPaths
+const { name, base, categories, page, pages, posts } = Astro.props
+const link = (n: number) => base + (n > 1 ? 'pagina/' + n + '/' : '')
+---
+
+<Base
+  title={name + (page > 1 ? ' · Página ' + page : '')}
+  description={'Reflexiones de Edurne Ferrero sobre libertad personal, emociones y relaciones. ' + name}
+  noindex={base.includes('/etiqueta/')}
+>
+  <section class="wrap section">
+    <div class="eyebrow">Reflexiones de Edurne</div>
+    <h1>{name}</h1>
+    <div class="filters">
+      <a class:list={{ selected: base === '/blog/' }} href="/blog/">
+        Todos los artículos
+      </a>
+      <details>
+        <summary>Explorar categorías</summary>
+        <div>
+          {categories.map((c) => (
+            <a class:list={{ selected: categoryPath(c) === base }} href={categoryPath(c)}>
+              {label(c)}
+            </a>
+          ))}
+        </div>
+      </details>
+    </div>
+    <Cards posts={posts} heading="h2" />
+    {pages > 1 && (
+      <nav aria-label="Paginación" class="flex flex-wrap gap-5 justify-center items-center mt-16">
+        {page > 1 && (
+          <a class="more" rel="prev" href={link(page - 1)}>
+            ← Anterior
+          </a>
+        )}
+        <span>
+          {page} de {pages}
+        </span>
+        {page < pages && (
+          <a class="more" rel="next" href={link(page + 1)}>
+            Siguiente →
+          </a>
+        )}
+      </nav>
+    )}
+  </section>
+</Base>

@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro'
+export function getStaticPaths() {
+  return [
+    ['aviso-legal', 'Aviso legal'],
+    ['privacidad', 'Política de privacidad'],
+    ['cookies', 'Política de cookies'],
+  ].map(([legal, title]) => ({ params: { legal }, props: { title } }))
+}
+const { title } = Astro.props
+const { legal } = Astro.params
+---
+
+<Base title={title} description={title + ' de Vive Salvaje y Libre, la web de Edurne Ferrero.'}>
+  <section class="wrap measure section">
+    <h1>{title}</h1>
+    <div class="prose">
+      {legal === 'aviso-legal' && (
+        <>
+          <p>
+            Edurne Ferrero publica este espacio para compartir artículos y presentar sus servicios de
+            acompañamiento individual y de pareja.
+          </p>
+          <p>
+            <strong>Borrador pendiente de verificación.</strong> Faltan la identidad fiscal completa, el
+            NIF, el domicilio profesional y, en su caso, los datos registrales y profesionales
+            aplicables.
+          </p>
+          <h2>Uso de la web</h2>
+          <p>
+            El contenido del blog recoge reflexiones personales. Para reproducir textos o imágenes,
+            consulta primero los derechos de sus titulares. Los enlaces a servicios externos se rigen por
+            las condiciones de cada proveedor.
+          </p>
+        </>
+      )}
+      {legal === 'privacidad' && (
+        <>
+          <h2>Consultas y citas</h2>
+          <p>
+            Edurne Ferrero atenderá tu consulta con los datos que decidas enviar. Para preparar una
+            posible contratación, se tratarán tus datos de contacto y disponibilidad a petición tuya. No
+            envíes información sanitaria ni datos íntimos.
+          </p>
+          <p>
+            El formulario prepara un borrador local. Solo al enviarlo desde tu correo se remitirá el
+            mensaje. También puedes llamar o elegir WhatsApp, sujeto a las condiciones de su proveedor.
+          </p>
+          <h2>Conservación y destinatarios</h2>
+          <p>
+            Las consultas se conservarán durante su gestión y los plazos necesarios para atender
+            obligaciones legales. El alojamiento y los servicios de mensajería pueden tratar datos
+            técnicos o de contacto.
+          </p>
+          <p>
+            <strong>Borrador pendiente de verificación.</strong> Quedan por concretar los plazos, la base
+            para consultas generales, los proveedores y las garantías de las posibles transferencias
+            internacionales.
+          </p>
+          <h2>Tus derechos</h2>
+          <p>
+            Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad
+            cuando proceda mediante el correo indicado abajo. Puedes reclamar ante la{' '}
+            <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
+          </p>
+        </>
+      )}
+      {legal === 'cookies' && (
+        <>
+          <p>
+            Esta versión de la web no instala cookies de analítica ni de publicidad. Las fuentes y las
+            imágenes se sirven desde el propio sitio.
+          </p>
+          <p>
+            Al seguir un enlace externo, como WhatsApp, se aplica la política del servicio de destino.
+            Puedes revisar y eliminar cookies desde los ajustes de tu navegador.
+          </p>
+        </>
+      )}
+      <h2>Contacto</h2>
+      <p>
+        <a href="mailto:vivesalvajeylibre@gmail.com">vivesalvajeylibre@gmail.com</a> ·{' '}
+        <a href="tel:+34689632692">+34 689 63 26 92</a>
+      </p>
+    </div>
+  </section>
+</Base>

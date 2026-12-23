@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content'
+import Arrow from './Arrow.astro'
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order)
+const Heading = Astro.url.pathname === '/' ? 'h3' : 'h2'
+---
+
+<div class="grid md:grid-cols-2 gap-6">
+  {services.map((s) => (
+    <a href={'/servicios/' + s.id + '/'} class="service">
+      <svg
+        width="66"
+        height="55"
+        viewBox="0 0 66 55"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.25"
+        aria-hidden="true"
+      >
+        {s.data.order === 1 ? (
+          <>
+            <path d="M1 43Q14 23 25 43T65 39M1 50Q14 30 25 50T65 46M21 34a14 14 0 1 1 26 6M34 10V1M15 17l-7-6M53 17l7-6M11 28H2M56 28h9" />
+          </>
+        ) : (
+          <>
+            <circle cx="23" cy="27" r="20" />
+            <circle cx="43" cy="27" r="20" />
+          </>
+        )}
+      </svg>
+      <Heading class="text-[clamp(2rem,2.7vw,3rem)] mt-6 mb-4">{s.data.title}</Heading>
+      <p>{s.data.description}</p>
+      <span class="more">
+        Saber más <Arrow />
+      </span>
+    </a>
+  ))}
+</div>

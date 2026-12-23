@@ -1,0 +1,16 @@
+---
+import { getEntry } from 'astro:content'
+import BlogArticle from '../../components/BlogArticle.astro'
+import { published, relatedPosts } from '../../lib/blog'
+
+export async function getStaticPaths() {
+  const slug = process.env.VSL_ARTICLE_PREVIEW_SLUG!
+  const post = await getEntry('blog', slug)
+  if (!post) throw new Error('Article preview entry is missing')
+  return [{ params: { slug }, props: { post, related: relatedPosts(post, await published()) } }]
+}
+
+const { post, related } = Astro.props
+---
+
+<BlogArticle post={post} related={related} preview />

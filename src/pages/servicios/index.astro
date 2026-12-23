@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro'
+import Services from '../../components/Services.astro'
+---
+
+<Base
+  title="Servicios de coaching y terapia de pareja"
+  description="Conoce los dos tipos de acompañamiento que ofrece Edurne Ferrero y elige una sesión individual o en pareja."
+>
+  <section class="bg-sand">
+    <div class="wrap section">
+      <div class="eyebrow">Servicios</div>
+      <h1>¿Cómo puedo acompañarte?</h1>
+      <p class="intro max-w-3xl">
+        Podemos trabajar en un cambio que quieras hacer en tu vida o en una conversación que lleváis
+        tiempo aplazando.
+      </p>
+      <Services />
+    </div>
+  </section>
+  <div class="wrap measure section">
+    <h2>Antes de reservar</h2>
+    <p>
+      Si tienes dudas sobre qué sesión elegir, escríbeme. Hablaremos del formato, la disponibilidad y el
+      precio antes de concretar una cita.
+    </p>
+    <a href="/contacto/" class="more mt-5">
+      Consultar disponibilidad →
+    </a>
+  </div>
+</Base>

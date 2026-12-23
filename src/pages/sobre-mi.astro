@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro'
+import portrait from '../assets/edurne.webp'
+import { Image } from 'astro:assets'
+---
+
+<Base
+  title="Sobre Edurne Ferrero"
+  description="Conoce a Edurne Ferrero y su forma de trabajar el autoconocimiento, la libertad personal y las relaciones."
+>
+  <section class="wrap section bio">
+    <div class="portrait">
+      <Image src={portrait} width={650} priority alt="Edurne Ferrero en el bosque" />
+    </div>
+    <div>
+      <div class="eyebrow">Sobre mí</div>
+      <h1>
+        Soy <em>Edurne Ferrero</em>
+      </h1>
+      <p>
+        Soy coach e interventora estratégica. Mi forma de entender la vida ha cambiado a medida que he
+        aprendido a conocerme y a escuchar mis emociones.
+      </p>
+      <p>
+        Me gusta probar en mi propia vida lo que voy aprendiendo. En el blog comparto las preguntas que
+        me hago sobre la forma en que nos hablamos, nos relacionamos y elegimos vivir.
+      </p>
+      <p>
+        En las sesiones, el punto de partida es tu experiencia. ¿Qué te gustaría hacer de otra manera
+        cuando vuelvas a encontrarte en esa situación que tanto te cuesta?
+      </p>
+      <a href="/servicios/" class="more">
+        Descubre cómo trabajo →
+      </a>
+    </div>
+  </section>
+</Base>

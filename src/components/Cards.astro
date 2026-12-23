@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets'
+import { dateLabel, minutes, label, postPath, type Post } from '../lib/blog'
+interface Props {
+  posts: Post[]
+  heading?: 'h2' | 'h3'
+}
+const { posts, heading: Heading = 'h3' } = Astro.props
+---
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+  {posts.map((post, i) => (
+    <a href={postPath(post)} class="card">
+      <div class="overflow-hidden rounded-xl">
+        <Image
+          src={post.data.heroImage}
+          width={Math.min(post.data.heroImage.width, 650)}
+          format="webp"
+          loading={i < 3 ? 'eager' : 'lazy'}
+          alt=""
+          class="aspect-[1.65] w-full object-cover"
+        />
+      </div>
+      <div class="mt-5 mb-2 text-sm text-moss">
+        {dateLabel(post.data.pubDate)} · {minutes(post)} min
+      </div>
+      <Heading class="text-[clamp(2rem,2.7vw,3rem)] mb-0">{label(post.data.title)}</Heading>
+      <p class="mt-3 line-clamp-2">{post.data.description}</p>
+    </a>
+  ))}
+</div>

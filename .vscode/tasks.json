@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Vive Salvaje y Libre: Start website",
+      "type": "process",
+      "command": "${workspaceFolder}/.cache/node-runtime/node.exe",
+      "args": ["scripts/start-preview.mjs", "website"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "ASTRO_TELEMETRY_DISABLED": "1" }
+      },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vive Salvaje y Libre: Start article editor",
+      "type": "process",
+      "command": "${workspaceFolder}/.cache/node-runtime/node.exe",
+      "args": ["scripts/start-preview.mjs", "editor"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Vive Salvaje y Libre: Start both",
+      "dependsOn": [
+        "Vive Salvaje y Libre: Start website",
+        "Vive Salvaje y Libre: Start article editor"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}

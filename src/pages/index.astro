@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro'
+import { Image } from 'astro:assets'
+import sierra from '../assets/sierra.png'
+import portrait from '../assets/edurne.webp'
+import Arrow from '../components/Arrow.astro'
+import Cards from '../components/Cards.astro'
+import Services from '../components/Services.astro'
+import { published } from '../lib/blog'
+const posts = (await published()).slice(0, 3)
+---
+
+<Base
+  title="Coaching estratégico y terapia de pareja con Edurne Ferrero"
+  description="Te acompaño a conocerte mejor, cuidar tus relaciones y tomar decisiones con libertad. Descubre el coaching estratégico y la terapia de pareja con Edurne Ferrero."
+>
+  <section class="hero">
+    <Image
+      class="landscape"
+      src={sierra}
+      alt=""
+      widths={[900, 1350, 1837]}
+      sizes="(max-width: 700px) 1400px, 100vw"
+      format="webp"
+      quality={82}
+      priority
+    />
+    <div class="wrap">
+      <div class="eyebrow">Coaching estratégico y terapia de pareja</div>
+      <h1>
+        Vive salvaje
+        <br />
+        <em>
+          y libre
+          <svg viewBox="0 0 265 24" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M3 19 Q93 -7 232 6 Q261 9 263 13 Q142 -1 3 22ZM78 20Q152 5 241 15 Q171 11 78 22Z"
+            />
+          </svg>
+        </em>
+      </h1>
+      <p>
+        Te acompaño a soltar lo que te frena, reconectar contigo y construir relaciones más conscientes.
+      </p>
+      <div class="flex flex-wrap gap-x-8 gap-y-5 items-center">
+        <a class="button light" href="/servicios/">
+          Explora mis servicios <Arrow />
+        </a>
+        <a class="more" href="/sobre-mi/">
+          Sobre mí <Arrow angle={-45} />
+        </a>
+      </div>
+    </div>
+    <a class="down" href="#edurne" aria-label="Bajar a la presentación de Edurne">
+      <Arrow angle={90} />
+    </a>
+  </section>
+  <section class="wrap section bio" id="edurne">
+    <div class="portrait">
+      <Image src={portrait} width={620} alt="Edurne Ferrero en el bosque" />
+      <img class="sprig" src="/ramita.svg" width="145" height="155" alt="" />
+    </div>
+    <div>
+      <div class="eyebrow">Sobre mí</div>
+      <h2>
+        Hola, soy <em>Edurne</em>
+      </h2>
+      <p>
+        Soy Edurne Ferrero, coach e interventora estratégica. Durante años he ido cambiando mi manera de
+        vivir a medida que aprendía a escuchar mis emociones.
+      </p>
+      <p>Hoy te acompaño a descubrir qué necesitas tú y a dar el primer paso para acercarte a ello.</p>
+      <a class="more" href="/sobre-mi/">
+        Conoce mi historia <Arrow />
+      </a>
+    </div>
+  </section>
+  <section class="bg-sand">
+    <div class="wrap section">
+      <div class="eyebrow">Servicios</div>
+      <h2>¿Cómo puedo acompañarte?</h2>
+      <Services />
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="eyebrow">Desde el blog</div>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 mb-8">
+      <h2 class="mb-0!">Últimas reflexiones</h2>
+      <a href="/blog/" class="more">
+        Ver el blog <Arrow />
+      </a>
+    </div>
+    <Cards posts={posts} />
+  </section>
+</Base>
