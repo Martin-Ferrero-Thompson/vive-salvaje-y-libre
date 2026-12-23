@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import Arrow from '../components/Arrow.astro'
+import { sitePath } from '../lib/site'
 ---
 
 <Base
@@ -51,7 +52,7 @@ import Arrow from '../components/Arrow.astro'
       <p class="text-sm">
         Evita incluir datos de salud o detalles íntimos. Edurne Ferrero usará tu correo para responder a
         tu consulta. Lee la{' '}
-        <a class="underline" href="/privacidad/">
+        <a class="underline" href={sitePath('/privacidad/')}>
           política de privacidad
         </a>
         .

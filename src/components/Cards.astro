@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import { dateLabel, minutes, label, postPath, type Post } from '../lib/blog'
+import { sitePath } from '../lib/site'
 interface Props {
   posts: Post[]
   heading?: 'h2' | 'h3'
@@ -10,7 +11,7 @@ const { posts, heading: Heading = 'h3' } = Astro.props
 
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
   {posts.map((post, i) => (
-    <a href={postPath(post)} class="card">
+    <a href={sitePath(postPath(post))} class="card">
       <div class="overflow-hidden rounded-xl">
         <Image
           src={post.data.heroImage}

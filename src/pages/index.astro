@@ -7,6 +7,7 @@ import Arrow from '../components/Arrow.astro'
 import Cards from '../components/Cards.astro'
 import Services from '../components/Services.astro'
 import { published } from '../lib/blog'
+import { sitePath } from '../lib/site'
 const posts = (await published()).slice(0, 3)
 ---
 
@@ -44,10 +45,10 @@ const posts = (await published()).slice(0, 3)
         Te acompaño a soltar lo que te frena, reconectar contigo y construir relaciones más conscientes.
       </p>
       <div class="flex flex-wrap gap-x-8 gap-y-5 items-center">
-        <a class="button light" href="/servicios/">
+        <a class="button light" href={sitePath('/servicios/')}>
           Explora mis servicios <Arrow />
         </a>
-        <a class="more" href="/sobre-mi/">
+        <a class="more" href={sitePath('/sobre-mi/')}>
           Sobre mí <Arrow angle={-45} />
         </a>
       </div>
@@ -59,7 +60,7 @@ const posts = (await published()).slice(0, 3)
   <section class="wrap section bio" id="edurne">
     <div class="portrait">
       <Image src={portrait} width={620} alt="Edurne Ferrero en el bosque" />
-      <img class="sprig" src="/ramita.svg" width="145" height="155" alt="" />
+      <img class="sprig" src={sitePath('/ramita.svg')} width="145" height="155" alt="" />
     </div>
     <div>
       <div class="eyebrow">Sobre mí</div>
@@ -71,7 +72,7 @@ const posts = (await published()).slice(0, 3)
         vivir a medida que aprendía a escuchar mis emociones.
       </p>
       <p>Hoy te acompaño a descubrir qué necesitas tú y a dar el primer paso para acercarte a ello.</p>
-      <a class="more" href="/sobre-mi/">
+      <a class="more" href={sitePath('/sobre-mi/')}>
         Conoce mi historia <Arrow />
       </a>
     </div>
@@ -87,7 +88,7 @@ const posts = (await published()).slice(0, 3)
     <div class="eyebrow">Desde el blog</div>
     <div class="flex flex-wrap items-baseline justify-between gap-x-6 mb-8">
       <h2 class="mb-0!">Últimas reflexiones</h2>
-      <a href="/blog/" class="more">
+      <a href={sitePath('/blog/')} class="more">
         Ver el blog <Arrow />
       </a>
     </div>

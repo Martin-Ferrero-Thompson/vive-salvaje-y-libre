@@ -9,6 +9,10 @@ Edurne Ferrero’s redesigned website is in European Spanish. Astro 7.5.2 genera
 - [Blog posts and their new URLs](migration/inventory.json)
 - [Content schemas](src/content.config.ts) · [Styles](src/styles/global.css) · [Base redirect rules](public/_redirects)
 
+## Review preview
+
+The [GitHub Pages preview](https://martin-ferrero-thompson.github.io/vive-salvaje-y-libre/) rebuilds from `main`. It is public and requests that search engines skip indexing it. GitHub Pages serves the preview at its own URL while the current site continues to use `www.vivesalvajeylibre.es`.
+
 ## Development
 
 On this Windows workspace, open **Terminal → Run Task** in VS Code and select **Vive Salvaje y Libre: Start both**. The tasks use the local Node executable at `.cache/node-runtime/node.exe` and the installed project dependencies. They reuse any running preview they recognise. Open the [website](http://127.0.0.1:4321/) and the [article editor](http://127.0.0.1:4331/). Use **Ctrl+C** in the terminal that originally started an app to stop it.

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import portrait from '../assets/edurne.webp'
 import { Image } from 'astro:assets'
+import { sitePath } from '../lib/site'
 ---
 
 <Base
@@ -29,7 +30,7 @@ import { Image } from 'astro:assets'
         En las sesiones, el punto de partida es tu experiencia. ¿Qué te gustaría hacer de otra manera
         cuando vuelvas a encontrarte en esa situación que tanto te cuesta?
       </p>
-      <a href="/servicios/" class="more">
+      <a href={sitePath('/servicios/')} class="more">
         Descubre cómo trabajo →
       </a>
     </div>

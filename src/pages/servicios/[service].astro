@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
+import { sitePath } from '../../lib/site'
 export async function getStaticPaths() {
   return (await getCollection('services')).map((item) => ({
     params: { service: item.id },
@@ -13,7 +14,7 @@ const { Content } = await render(item)
 
 <Base title={item.data.title} description={item.data.description}>
   <section class="wrap measure section">
-    <a class="eyebrow" href="/servicios/">
+    <a class="eyebrow" href={sitePath('/servicios/')}>
       Servicios
     </a>
     <h1>{item.data.title}</h1>
@@ -21,7 +22,7 @@ const { Content } = await render(item)
     <div class="prose">
       <Content />
     </div>
-    <a class="button" href={'/contacto/?sesion=' + item.id}>
+    <a class="button" href={sitePath('/contacto/?sesion=' + item.id)}>
       {item.data.cta} →
     </a>
   </section>

@@ -1,13 +1,14 @@
 ---
 import { getCollection } from 'astro:content'
 import Arrow from './Arrow.astro'
+import { sitePath } from '../lib/site'
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order)
-const Heading = Astro.url.pathname === '/' ? 'h3' : 'h2'
+const Heading = Astro.url.pathname === sitePath('/') ? 'h3' : 'h2'
 ---
 
 <div class="grid md:grid-cols-2 gap-6">
   {services.map((s) => (
-    <a href={'/servicios/' + s.id + '/'} class="service">
+    <a href={sitePath('/servicios/' + s.id + '/')} class="service">
       <svg
         width="66"
         height="55"

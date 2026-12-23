@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro'
 import Base from '../../layouts/Base.astro'
 import Cards from '../../components/Cards.astro'
 import { published, categoryPath, tagPath, label, type Post } from '../../lib/blog'
+import { sitePath } from '../../lib/site'
 export const getStaticPaths = (async () => {
   const posts = await published()
   const categories = [...new Set(posts.map((p) => p.data.category))].sort((a, b) =>
@@ -32,7 +33,7 @@ export const getStaticPaths = (async () => {
   })
 }) satisfies GetStaticPaths
 const { name, base, categories, page, pages, posts } = Astro.props
-const link = (n: number) => base + (n > 1 ? 'pagina/' + n + '/' : '')
+const link = (n: number) => sitePath(base + (n > 1 ? 'pagina/' + n + '/' : ''))
 ---
 
 <Base
@@ -44,14 +45,14 @@ const link = (n: number) => base + (n > 1 ? 'pagina/' + n + '/' : '')
     <div class="eyebrow">Reflexiones de Edurne</div>
     <h1>{name}</h1>
     <div class="filters">
-      <a class:list={{ selected: base === '/blog/' }} href="/blog/">
+      <a class:list={{ selected: base === '/blog/' }} href={sitePath('/blog/')}>
         Todos los artículos
       </a>
       <details>
         <summary>Explorar categorías</summary>
         <div>
           {categories.map((c) => (
-            <a class:list={{ selected: categoryPath(c) === base }} href={categoryPath(c)}>
+            <a class:list={{ selected: categoryPath(c) === base }} href={sitePath(categoryPath(c))}>
               {label(c)}
             </a>
           ))}

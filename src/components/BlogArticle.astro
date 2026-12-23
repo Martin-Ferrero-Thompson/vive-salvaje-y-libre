@@ -4,6 +4,7 @@ import { Image } from 'astro:assets'
 import { render } from 'astro:content'
 import Cards from './Cards.astro'
 import { minutes, dateLabel, categoryPath, tagPath, label, type Post } from '../lib/blog'
+import { sitePath } from '../lib/site'
 
 interface Props {
   post: Post
@@ -19,7 +20,7 @@ const d = post.data
 <Base title={d.title} description={d.description} post={post} noindex={preview}>
   <article class="wrap section">
     <div class="measure">
-      <a href={categoryPath(d.category)} class="eyebrow">
+      <a href={sitePath(categoryPath(d.category))} class="eyebrow">
         {d.category}
       </a>
       <h1>{label(d.title)}</h1>
@@ -43,10 +44,10 @@ const d = post.data
       </div>
       <div class="flex flex-wrap gap-4 mt-10 text-moss">
         {d.tags.map((t) => (
-          <a href={tagPath(t)}>#{t}</a>
+          <a href={sitePath(tagPath(t))}>#{t}</a>
         ))}
       </div>
-      <a class="button mt-12" href="/contacto/">
+      <a class="button mt-12" href={sitePath('/contacto/')}>
         Habla conmigo
       </a>
     </div>
