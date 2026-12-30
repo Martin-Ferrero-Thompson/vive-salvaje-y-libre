@@ -39,7 +39,7 @@ aside h2 { font-size: .96rem; margin: 24px 0 9px; }
 .heading { margin: 0 0 23px; }
 h1 { margin: 0; font: 2.8rem/1.1 Georgia, serif; letter-spacing: -.035em; color: var(--forest); }
 .heading p { margin: 8px 0 0; color: var(--muted); }
-form, .preview-pane { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 3vw, 32px); }
+#article-form, #responses, .preview-pane { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 3vw, 32px); }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 label { display: grid; gap: 6px; margin: 0 0 15px; font-weight: 600; font-size: .93rem; min-width: 0; }
 input, textarea, select {
@@ -73,6 +73,33 @@ button.new { width: 100%; }
 .preview-head h2 { margin: 0; font: 1.55rem Georgia, serif; }
 iframe { display: block; width: 100%; height: 75vh; min-height: 420px; margin: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; }
 iframe.mobile { max-width: 390px; }
+.practice { margin-top: 20px; padding-block: 14px; border-block: 1px solid var(--line); }
+.practice h2 { margin: 0; }
+#inbox button, #conversations h3, #sections, .decisions {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#inbox button, #conversations h3 { justify-content: space-between; }
+#inbox button span, #conversations h3 span, #sections button span + span:not(:empty) {
+  font: 600 .8rem/1.5 system-ui, sans-serif; background: var(--sand); color: var(--forest);
+  padding: 3px 10px; border-radius: 20px;
+}
+#inbox button span { background: var(--forest); color: white; }
+#sections { margin-bottom: 16px; }
+#sections button[aria-pressed="true"] { background: var(--forest); color: white; }
+#responses { overflow-wrap: anywhere; }
+#responses button { font-size: .92rem; }
+#feedback { color: var(--forest); font-weight: 600; }
+#feedback:empty { margin: 0; }
+#conversations article { border-top: 1px solid var(--line); padding-block: 20px; }
+#conversations article:last-child { padding-bottom: 0; }
+#conversations h3 { margin: 0; font: 1.5rem Georgia, serif; }
+#conversations blockquote {
+  margin: 14px 0 14px 12px; border-left: 3px solid var(--forest); padding: 10px 15px;
+  white-space: pre-wrap; background: var(--paper);
+}
+#conversations form { margin-top: 16px; }
+#conversations label { margin-bottom: 8px; }
+#conversations button:disabled { cursor: default; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 720px) {
   main { grid-template-columns: 1fr; gap: 22px; padding: 16px 12px 40px; }

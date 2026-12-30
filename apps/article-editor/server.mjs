@@ -338,7 +338,10 @@ async function route(request, response) {
     }
   }
   if (pathname === '/ramita.svg') return sendFile(response, path.join(root, 'public/ramita.svg'))
-  const files = { '/': 'index.html', '/style.css': 'style.css', '/editor.js': 'editor.js', '/strings.js': 'strings.js' }
+  const files = {
+    '/': 'index.html', '/style.css': 'style.css', '/editor.js': 'editor.js',
+    '/strings.js': 'strings.js', '/responses.js': 'responses.js',
+  }
   if (Object.hasOwn(files, pathname)) {
     response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
     return sendFile(response, path.join(editor, files[pathname]))

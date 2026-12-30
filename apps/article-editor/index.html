@@ -20,6 +20,11 @@
   <main>
     <aside aria-labelledby="library-title">
       <button type="button" class="primary new" id="new" data-text="newArticle">Nuevo artículo</button>
+      <section class="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title" data-text="practice">Modo de prueba</h2>
+        <small data-text="inbox">Pendientes por artículo</small>
+        <div id="inbox" class="entries"></div>
+      </section>
       <h2 id="library-title" data-text="drafts">Borradores locales</h2>
       <div id="drafts" class="entries"></div>
       <h2 data-text="articles">Artículos del blog</h2>
@@ -32,6 +37,20 @@
         <h1 id="heading" data-text="heading">Editor de artículos</h1>
         <p data-text="intro">Escribe, guarda un borrador y revisa cómo quedará en el blog.</p>
       </div>
+      <div id="sections" role="group" data-label="articleSections" hidden>
+        <button type="button" data-section="edit" data-text="editArticle">Editar artículo</button>
+        <button type="button" data-section="comments"><span data-text="comments">Comentarios</span> <span id="comment-count"></span></button>
+        <button type="button" data-section="messages"><span data-text="messages">Mensajes privados</span> <span id="message-count"></span></button>
+      </div>
+      <section id="responses" hidden aria-labelledby="response-title">
+        <div class="preview-head">
+          <h2 id="response-title" tabindex="-1"></h2>
+          <button type="button" id="restart" data-text="restart">Reiniciar ejemplos</button>
+        </div>
+        <small data-text="simulation"></small>
+        <p id="feedback" role="status" tabindex="-1"></p>
+        <div id="conversations"></div>
+      </section>
       <form id="article-form">
         <fieldset id="fields" disabled>
           <div class="pair">

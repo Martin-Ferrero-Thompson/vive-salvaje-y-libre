@@ -1,0 +1,148 @@
+---
+import '../../../apps/article-editor/style.css'
+import { practiceSlugs } from '../../../apps/article-editor/responses.js'
+import { published, postPath } from '../../lib/blog'
+import { sitePath } from '../../lib/site'
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV && !import.meta.env.PUBLIC_PAGES_URL) return []
+  return [{ params: { demo: undefined } }]
+}
+
+const posts = await published()
+const samples = practiceSlugs.map((slug) => {
+  const post = posts.find((entry) => entry.id === slug)
+  if (!post) throw new Error('Missing published practice article: ' + slug)
+  return { slug, title: post.data.title, url: sitePath(postPath(post)), body: post.body }
+})
+---
+
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Editor de artículos · Vive Salvaje y Libre</title>
+    <link rel="icon" href={sitePath('/ramita.svg')} />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={sitePath('/')}>
+        <img src={sitePath('/ramita.svg')} width="31" height="34" alt="" />
+        <span>Vive Salvaje <em>y Libre</em></span>
+      </a>
+      <div class="language" role="group" data-label="language">
+        <button type="button" data-language="es" lang="es" aria-pressed="true">Español</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+      </div>
+    </header>
+    <main>
+      <aside aria-labelledby="practice-title">
+        <h2 id="practice-title" data-text="practice">Modo de prueba</h2>
+        <small data-text="inbox">Pendientes por artículo</small>
+        <div id="inbox" class="entries"></div>
+      </aside>
+      <section class="workspace" aria-labelledby="heading">
+        <div class="heading">
+          <h1 id="heading" data-text="heading">Editor de artículos</h1>
+          <p data-text="simulation"></p>
+        </div>
+        <div id="sections" role="group" data-label="articleSections" hidden>
+          <button type="button" data-section="edit" data-text="editArticle">Editar artículo</button>
+          <button type="button" data-section="comments">
+            <span data-text="comments">Comentarios</span> <span></span>
+          </button>
+          <button type="button" data-section="messages">
+            <span data-text="messages">Mensajes privados</span> <span></span>
+          </button>
+        </div>
+        <section id="responses" hidden aria-labelledby="response-title">
+          <div class="preview-head">
+            <h2 id="response-title" tabindex="-1"></h2>
+            <button type="button" id="restart" data-text="restart">Reiniciar ejemplos</button>
+          </div>
+          <p id="feedback" role="status" tabindex="-1"></p>
+          <div id="conversations"></div>
+        </section>
+        {samples.map((sample) => (
+          <section class="sample" hidden data-slug={sample.slug} data-title={sample.title}>
+            <div class="preview-head">
+              <h2>{sample.title}</h2>
+              <a href={sample.url} target="_blank" rel="noopener" data-text="readArticle">Leer artículo ↗</a>
+            </div>
+            <small data-text="practiceEdit"></small>
+            <label>
+              <span data-text="body">Artículo</span>
+              <textarea rows="16" autocomplete="off">{sample.body}</textarea>
+            </label>
+          </section>
+        ))}
+        <noscript>Activa JavaScript para probar el editor.</noscript>
+      </section>
+    </main>
+  </body>
+</html>
+
+<script>
+  import { strings } from '../../../apps/article-editor/strings.js'
+  import { createResponses } from '../../../apps/article-editor/responses.js'
+
+  const samples = document.querySelectorAll<HTMLElement>('.sample')
+  const posts = Array.from(samples, ({ dataset }) => ({ slug: dataset.slug!, title: dataset.title! }))
+  let language: 'es' | 'en' = 'es'
+  const translate = (key: keyof typeof strings.es) => strings[language][key]
+  const responses = createResponses(
+    translate,
+    (slug: string, section: string) => responses.open(slug, section),
+    (section: string, post: { slug: string }) => {
+      for (const sample of samples) sample.hidden = section !== 'edit' || sample.dataset.slug !== post.slug
+    },
+  )
+
+  function applyLanguage() {
+    document.documentElement.lang = language === 'es' ? 'es-ES' : 'en'
+    document.title = translate('heading') + ' · Vive Salvaje y Libre'
+    for (const element of document.querySelectorAll<HTMLElement>('[data-text]')) {
+      element.textContent = translate(element.dataset.text as keyof typeof strings.es)
+    }
+    for (const element of document.querySelectorAll<HTMLElement>('[data-label]')) {
+      element.setAttribute('aria-label', translate(element.dataset.label as keyof typeof strings.es))
+    }
+    for (const button of document.querySelectorAll('[data-language]')) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-language') === language))
+    }
+    responses.render()
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-language]')) {
+    button.addEventListener('click', () => {
+      language = button.dataset.language === 'en' ? 'en' : 'es'
+      applyLanguage()
+    })
+  }
+  responses.setPosts(posts)
+  applyLanguage()
+  responses.open(posts[0].slug, 'comments')
+</script>
+
+<style>
+  .brand, .sample a {
+    color: var(--forest);
+  }
+  .brand {
+    text-decoration: none;
+  }
+  aside h2 {
+    margin-top: 0;
+  }
+  .sample {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(16px, 3vw, 32px);
+  }
+  .sample label {
+    margin: 18px 0 0;
+  }
+</style>

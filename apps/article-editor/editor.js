@@ -1,4 +1,5 @@
 import { strings } from './strings.js'
+import { createResponses } from './responses.js'
 
 const byId = (id) => document.getElementById(id)
 const form = byId('article-form')
@@ -26,6 +27,14 @@ let keepUpload = false
 let manualSlug = false
 
 const translate = (key) => strings[language][key] || strings[language].serverError
+const responses = createResponses(translate, (slug, section) => {
+  if (busy) return
+  if (active?.sourceSlug === slug) responses.show(section)
+  else changeArticle(() => request('/api/posts/' + slug), section)
+}, (section) => {
+  form.hidden = section !== 'edit'
+  previewPane.hidden = form.hidden || !frame.hasAttribute('src')
+})
 const slugify = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const searchKey = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -53,6 +62,7 @@ function applyLanguage() {
     button.setAttribute('aria-pressed', String(button.dataset.language === language))
   }
   setStatus(statusKey, displayError)
+  responses.render()
   renderLists()
 }
 
@@ -101,6 +111,7 @@ function renderLists() {
 }
 
 function populateLibrary() {
+  responses.setPosts(library.posts)
   byId('categories').replaceChildren(...library.categories.map((category) => new Option(category)))
   const covers = new Map()
   for (const post of library.posts) {
@@ -141,6 +152,7 @@ function openArticle(article = {}) {
   keepUpload = Boolean(active.hasUpload)
   dirty = false
   closePreview()
+  responses.open(active.sourceSlug)
   showCover()
   renderLists()
   setStatus(active.revision ? 'saved' : active.sourceSlug ? 'editing' : '')
@@ -167,11 +179,12 @@ async function run(action) {
   }
 }
 
-function changeArticle(load) {
+function changeArticle(load, section = 'edit') {
   return run(async () => {
     if (dirty) await saveDraft()
     openArticle(await load())
-    input('title').focus()
+    if (section === 'edit') input('title').focus()
+    else responses.show(section)
   })
 }
 
