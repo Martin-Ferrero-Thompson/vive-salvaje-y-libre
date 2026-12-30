@@ -85,6 +85,11 @@ const posts = (await published()).slice(0, 3)
     </div>
   </section>
   <section class="wrap section">
+    {(import.meta.env.DEV || import.meta.env.PUBLIC_PAGES_URL) && (
+      <a class="more mb-8 underline" href={sitePath('/disenos/elegante/#respuestas')}>
+        Probar comentarios y mensajes privados
+      </a>
+    )}
     <div class="eyebrow">Desde el blog</div>
     <div class="flex flex-wrap items-baseline justify-between gap-x-6 mb-8">
       <h2 class="mb-0!">Últimas reflexiones</h2>

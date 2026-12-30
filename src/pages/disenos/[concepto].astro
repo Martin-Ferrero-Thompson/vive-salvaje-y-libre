@@ -1,0 +1,114 @@
+---
+import BlogArticle from '../../components/BlogArticle.astro'
+import Responses from '../../components/Responses.astro'
+import { published, relatedPosts } from '../../lib/blog'
+import { sitePath } from '../../lib/site'
+import sierra from '../../assets/sierra.png'
+import portrait from '../../assets/edurne-profile.jpg'
+
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV && !import.meta.env.PUBLIC_PAGES_URL) return []
+  const posts = await published()
+  const post = posts.find((entry) => entry.id === 'vivir-en-azul')!
+  const related = relatedPosts(post, posts)
+  const designs = [
+    { id: 'elegante', name: 'Lujo sereno', image: post.data.heroImage, alt: post.data.heroAlt },
+    { id: 'salvaje', name: 'Salvaje y auténtica', image: sierra, alt: 'Paisaje de montaña' },
+    { id: 'cercana', name: 'Conexión personal', image: portrait, alt: 'Edurne Ferrero' },
+  ]
+  return designs.map((design) => ({
+    params: { concepto: design.id },
+    props: {
+      post: { ...post, data: { ...post.data, heroImage: design.image, heroAlt: design.alt } },
+      related,
+      designs,
+    },
+  }))
+}
+const { post, related, designs } = Astro.props
+const current = Astro.params.concepto
+---
+
+<BlogArticle post={post} related={related} preview>
+  <div slot="review" class="measure mb-10">
+    <a class="underline" href="#respuestas">
+      Ir a los comentarios de prueba ↓
+    </a>
+  </div>
+  <div slot="responses" id="respuestas" data-design={current}>
+    <nav aria-label="Comparar diseños">
+      {designs.map(({ id, name }) => (
+        <a
+          href={sitePath('/disenos/' + id + '/#respuestas')}
+          aria-current={current === id ? 'page' : undefined}
+        >
+          {name}
+        </a>
+      ))}
+    </nav>
+    <a class="text-sm underline" href="#principal">
+      Ver el artículo desde el principio ↑
+    </a>
+    <Responses />
+  </div>
+</BlogArticle>
+
+<style>
+  #respuestas {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--control-border);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 0.94rem;
+  }
+  nav a {
+    padding-block: 0.6rem;
+  }
+  [aria-current] {
+    font-weight: 700;
+    border-bottom: 2px solid;
+  }
+  :global(body:has([data-design='elegante'])) {
+    --color-paper: light-dark(#fffaf5, #26211f);
+    --color-forest: light-dark(#422f2b, #faeee4);
+    --color-moss: light-dark(#7d513f, #f1c8b3);
+    --color-sand: light-dark(#f5ebe1, #382d29);
+    --action-background: light-dark(#713f32, #edbba2);
+    --action-text: var(--color-paper);
+  }
+  :global(body:has([data-design='elegante']) article) {
+    text-align: center;
+  }
+  :global(body:has([data-design='elegante']) .eyebrow) {
+    justify-content: center;
+  }
+  :global(body:has([data-design='elegante']) .prose) {
+    text-align: left;
+    font: 500 1.5rem/1.6 var(--font-serif);
+  }
+  :global(body:has([data-design='salvaje']) .cover) {
+    object-fit: cover;
+    aspect-ratio: 2;
+  }
+  :global(body:has([data-design='salvaje']) h1) {
+    font-family: var(--font-sans);
+    font-weight: 750;
+    text-transform: uppercase;
+  }
+  :global(body:has([data-design='cercana'])) {
+    --color-paper: light-dark(#fff8ef, #2b2226);
+    --color-forest: light-dark(#50283a, #ffeade);
+    --color-moss: light-dark(#893e51, #ffc4b6);
+    --color-sand: light-dark(#fae6de, #442e38);
+    --action-background: light-dark(#873d4e, #ffc4b6);
+    --action-text: var(--color-paper);
+  }
+  :global(body:has([data-design='cercana']) .cover) {
+    width: min(100%, 380px);
+    border-radius: 50% 50% 12px 12px;
+  }
+</style>

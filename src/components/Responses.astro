@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets'
+import portrait from '../assets/edurne-profile.jpg'
+import sierra from '../assets/sierra.png'
+---
+
+<section aria-labelledby="conversation">
+  <div class="heading">
+    <Image class="mountains" src={sierra} width={920} format="webp" alt="" />
+    <Image class="portrait" src={portrait} width={144} alt="Edurne Ferrero" />
+    <h2 id="conversation">¿Qué te llevas de esta lectura?</h2>
+  </div>
+  <div class="thread">
+    <p class="text-sm font-bold mb-3">Comentarios públicos de ejemplo</p>
+    <p>
+      <strong>Ane</strong> · Me quedo con la idea de hacer las cosas con más calma. Hoy he salido a
+      pasear sin mirar el reloj.
+    </p>
+    <p class="reply">
+      <strong>Edurne</strong> · ¡Gracias por compartirlo, Ane! ¿Qué has descubierto en ese paseo?
+    </p>
+    <div id="approved" hidden>
+      <strong></strong> · <span></span>
+    </div>
+  </div>
+  <div class="composer">
+    <p class="text-sm mb-4">
+      <strong>Modo de prueba.</strong> Usa datos inventados. Nada se envía, se guarda ni se publica.
+    </p>
+    <fieldset>
+      <legend class="sr-only">¿Cómo quieres participar?</legend>
+      <label>
+        <input type="radio" name="audience" value="public" checked />
+        Comentario público
+      </label>
+      <label>
+        <input type="radio" name="audience" value="private" />
+        Mensaje privado
+      </label>
+    </fieldset>
+    <form id="public" autocomplete="off" method="dialog">
+      <p>
+        Edurne lo revisaría primero. Si lo aprueba, cualquiera podría leer tu nombre y tu comentario
+        aquí.
+      </p>
+      <label>
+        Nombre o apodo
+        <input required maxlength="45" />
+      </label>
+      <label>
+        Tu comentario<textarea required maxlength="1000" rows="3"></textarea>
+      </label>
+      <button class="button" disabled>
+        Probar envío del comentario
+      </button>
+    </form>
+    <form id="private" autocomplete="off" method="dialog" hidden>
+      <p>Solo Edurne recibiría este mensaje. Podría responderte por correo.</p>
+      <label>
+        Tu correo electrónico
+        <input type="email" placeholder="ana@example.com" required maxlength="254" />
+      </label>
+      <label>
+        Mensaje para Edurne<textarea required maxlength="1000" rows="3"></textarea>
+      </label>
+      <button class="button" disabled>
+        Probar envío privado
+      </button>
+    </form>
+    <div id="result" tabindex="-1" hidden>
+      <h3></h3>
+      <p></p>
+      <button class="button" id="approve">
+        Simular aprobación de Edurne
+      </button>
+      <button class="underline py-3" id="reset">
+        Volver a probar
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('.composer form')
+  const result = document.querySelector<HTMLElement>('#result')!
+  const approved = document.querySelector<HTMLElement>('#approved')!
+  const approve = document.querySelector<HTMLButtonElement>('#approve')!
+  const publicForm = document.querySelector<HTMLFormElement>('#public')!
+
+  function showForm(id: string) {
+    result.hidden = true
+    approved.hidden = true
+    approved.querySelector('strong')!.textContent = ''
+    approved.querySelector('span')!.textContent = ''
+    for (const form of forms) form.hidden = form.id !== id
+  }
+
+  for (const choice of document.querySelectorAll<HTMLInputElement>('[name="audience"]')) {
+    choice.addEventListener('change', () => showForm(choice.value))
+    if (choice.checked) showForm(choice.value)
+  }
+  for (const form of forms) {
+    form.querySelector('button')!.disabled = false
+    for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')) {
+      form.addEventListener('reset', () => field.setCustomValidity(''))
+      field.addEventListener('input', () => {
+        field.setCustomValidity(field.value.trim() ? '' : 'Escribe algo para continuar.')
+      })
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const isPublic = form === publicForm
+      form.hidden = true
+      approve.hidden = !isPublic
+      result.querySelector('h3')!.textContent = isPublic
+        ? 'Pendiente de aprobación'
+        : 'Mensaje privado de prueba'
+      result.querySelector('p')!.textContent = isPublic
+        ? 'Tu comentario solo sería visible para Edurne hasta que lo aprobara.'
+        : 'Tu mensaje llegaría solo a Edurne. En esta prueba no se ha enviado ningún correo.'
+      if (!isPublic) form.reset()
+      result.hidden = false
+      result.focus()
+    })
+  }
+  approve.addEventListener('click', () => {
+    approved.querySelector('strong')!.textContent = publicForm.querySelector('input')!.value.trim()
+    approved.querySelector('span')!.textContent = publicForm.querySelector('textarea')!.value.trim()
+    approved.hidden = false
+    publicForm.reset()
+    approve.hidden = true
+    result.querySelector('h3')!.textContent = 'Comentario aprobado'
+    result.querySelector('p')!.textContent =
+      'Así se vería en el artículo. Solo tú puedes verlo en esta prueba.'
+    result.focus()
+    approved.scrollIntoView({ block: 'center' })
+  })
+  document.querySelector('#reset')!.addEventListener('click', () => {
+    for (const form of forms) form.reset()
+    const choice = document.querySelector<HTMLInputElement>('[name="audience"]:checked')!
+    showForm(choice.value)
+    choice.focus()
+  })
+</script>
+<style>
+  section {
+    text-align: left;
+    margin-top: 1.5rem;
+    background: var(--color-sand);
+    border-radius: 20px;
+    overflow: hidden;
+    --space: clamp(16px, 4vw, 40px);
+  }
+  .heading,
+  .thread,
+  .composer {
+    padding: var(--space);
+  }
+  h2 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    margin: 0;
+  }
+  .portrait,
+  .mountains {
+    display: none;
+  }
+  :global([data-design='salvaje']) section {
+    border-radius: 4px;
+  }
+  :global([data-design='salvaje']) .heading {
+    position: relative;
+    isolation: isolate;
+    color: white;
+    padding-top: 6rem;
+    background: #233621;
+  }
+  :global([data-design='salvaje']) .mountains {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.44;
+    z-index: -1;
+  }
+  :global([data-design='cercana']) .portrait {
+    display: block;
+    border-radius: 50%;
+    width: 74px;
+    height: 74px;
+    object-fit: cover;
+    margin: 0 auto 1rem;
+  }
+  :global([data-design='cercana']) .heading,
+  :global([data-design='elegante']) .heading {
+    text-align: center;
+  }
+  :global([data-design='elegante']) section {
+    background: transparent;
+    border-radius: 0;
+    border-block: 1px solid var(--control-border);
+  }
+  :global([data-design='elegante']) .composer {
+    background: var(--color-sand);
+  }
+  .thread {
+    background: var(--color-paper);
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .reply,
+  #approved {
+    margin-top: 1rem;
+  }
+  .reply {
+    margin-left: 0.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-moss);
+  }
+  #approved {
+    white-space: pre-wrap;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+  }
+  fieldset label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex: 1 1 14rem;
+    border: 1px solid var(--control-border);
+    border-radius: 10px;
+    min-height: 48px;
+    cursor: pointer;
+    accent-color: var(--color-forest);
+  }
+  fieldset label:has(:checked) {
+    background: var(--color-paper);
+    box-shadow: inset 0 0 0 2px currentColor;
+    font-weight: 650;
+  }
+  form label,
+  #result button:not([hidden]) {
+    display: block;
+    margin-top: 1rem;
+  }
+  form input,
+  textarea {
+    display: block;
+    margin: 0.25rem 0 1rem;
+    width: 100%;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    padding: 0.65rem;
+    background: var(--color-paper);
+    font-size: 1rem;
+  }
+  button {
+    cursor: pointer;
+    width: 100%;
+    line-height: 1.3;
+  }
+  button[hidden] {
+    display: none;
+  }
+</style>
